@@ -24,15 +24,15 @@ const PUBLIC_ROUTES = ['/', '/ingresar', '/registrarse', '/tienda', '/devocional
    recorrido de la semana y enlaza al slug que ya exista en el manifest para
    esa fecha. Al iniciar una nueva serie, basta con reemplazar este objeto. */
 const SERIE_ACTUAL = {
-  nombre: 'Aprendiendo a Conocer Verdaderamente a Dios',
+  nombre: 'No Fuiste Llamada a Vivir para Agradar al Mundo',
   dias: [
-    { date: '2026-11-23', tema: 'Conocer a Dios es más que saber de Él' },
-    { date: '2026-11-24', tema: 'Dios es santo, incluso cuando el mundo normaliza el pecado' },
-    { date: '2026-11-25', tema: 'La fidelidad de Dios no depende de mis circunstancias' },
-    { date: '2026-11-26', tema: 'La justicia de Dios y Su misericordia' },
-    { date: '2026-11-27', tema: 'Dios es amor, pero ¿qué significa realmente?' },
-    { date: '2026-11-28', tema: 'Aprender a confiar en la soberanía de Dios' },
-    { date: '2026-11-29', tema: 'Conocer a Dios transforma nuestra manera de vivir' }
+    { date: '2026-11-30', tema: '¿A quién estás intentando agradar?' },
+    { date: '2026-12-01', tema: 'Ser diferente no significa ser menos' },
+    { date: '2026-12-02', tema: 'La valentía de permanecer firme en la fe' },
+    { date: '2026-12-03', tema: 'Cuando obedecer a Dios tiene un costo' },
+    { date: '2026-12-04', tema: 'La integridad cuando nadie te está viendo' },
+    { date: '2026-12-05', tema: 'Defender la verdad sin dejar de amar' },
+    { date: '2026-12-06', tema: 'Vivir para la gloria de Dios' }
   ]
 };
 
