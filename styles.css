@@ -776,6 +776,27 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 
 /* ═══════════════════════════════════════════════════
+   TIENDA — BANNER REGALO (Índices gratis con el Kit)
+   ═══════════════════════════════════════════════════ */
+.kit-gift-banner {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  max-width: 720px; margin: 0 auto 28px; padding: 16px 26px;
+  background: linear-gradient(135deg, var(--gold-faint), var(--blush));
+  border: 1px solid var(--gold-pale); border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(205,163,73,.15);
+}
+.kit-gift-banner-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+.kit-gift-banner-text {
+  font-family: var(--f-sans); font-size: .92rem; color: var(--dark);
+  line-height: 1.5; margin: 0; text-align: center;
+}
+.kit-gift-banner-text strong { color: var(--text); }
+@media (max-width: 600px) {
+  .kit-gift-banner { padding: 14px 18px; gap: 8px; margin: 0 auto 22px; }
+  .kit-gift-banner-text { font-size: .82rem; }
+}
+
+/* ═══════════════════════════════════════════════════
    TIENDA — BANNER CAROUSEL
    ═══════════════════════════════════════════════════ */
 .tienda-banner {

@@ -931,6 +931,13 @@ App.UPSELLS = {
     tit: '¿Quieres agregar tus Índices Bíblicos? 📑',
     desc: 'Los stickers con el nombre de cada libro para encontrar tus pasajes al instante en tu Biblia.'
   },
+  // Regalo por comprar el Kit: mismo producto, precio 0 y textos de regalo.
+  indicesGratis: {
+    slug: 'indices-biblicos', nombre: 'Índices Bíblicos', precio: 0, gratis: true,
+    img: 'fotos/productos/stickers-1.jpeg',
+    tit: '🎁 ¡Por tu compra te regalamos unos Índices!',
+    desc: 'Los stickers con el nombre de cada libro para encontrar tus pasajes al instante en tu Biblia, de regalo por tu Kit Mujer Divina.'
+  },
   cuaderno: {
     slug: 'cuaderno-devocional', nombre: 'Cuaderno Devocional', precio: 59000,
     img: 'fotos/productos/cuaderno-portada.jpg',
@@ -957,7 +964,8 @@ App.upsellFor = function(name) {
   if (/[íi]ndices/.test(n)) return null;          // no se ofrece a sí mismo
   if (/promesas/.test(n))   return App.UPSELLS.cuaderno;
   if (/cuaderno/.test(n))   return App.UPSELLS.promesas;
-  if (/biblia|kit/.test(n)) return App.UPSELLS.indices;
+  if (/kit/.test(n))        return App.UPSELLS.indicesGratis; // regalo por el Kit
+  if (/biblia/.test(n))     return App.UPSELLS.indices;
   return null;
 };
 
@@ -973,7 +981,8 @@ App.upsellForCart = function(items) {
   const has = s => items.some(i => new RegExp(s, 'i').test(i.slug));
   if (has('promesas') && !has('cuaderno')) return App.UPSELLS.cuaderno;
   if (has('cuaderno') && !has('promesas')) return App.UPSELLS.promesas;
-  if ((has('biblia') || has('kit')) && !has('indices')) return App.UPSELLS.indices;
+  if (has('kit') && !has('indices'))    return App.UPSELLS.indicesGratis; // regalo por el Kit
+  if (has('biblia') && !has('indices')) return App.UPSELLS.indices;
   return null;
 };
 
@@ -1004,8 +1013,10 @@ App.setUpsellOffer = function(offer, slot) {
   const desc = document.getElementById('co-upsell-desc' + suf);
   if (img)  { img.src = offer.img; img.alt = offer.nombre; }
   if (tit)  tit.textContent = offer.tit;
-  if (desc) desc.innerHTML = `${offer.desc} <strong>Por solo ${App.formatCOP(offer.precio)}</strong>`;
-  if (yes)  yes.textContent = `Sí, agregar (+${App.formatCOP(offer.precio)})`;
+  if (desc) desc.innerHTML = offer.gratis
+    ? `${offer.desc} <strong>¡Es un regalo, no pagas nada por esto! 🎁</strong>`
+    : `${offer.desc} <strong>Por solo ${App.formatCOP(offer.precio)}</strong>`;
+  if (yes)  yes.textContent = offer.gratis ? 'Sí, quiero mi regalo 🎁' : `Sí, agregar (+${App.formatCOP(offer.precio)})`;
   if (no)   no.textContent = 'No, gracias';
   if (wrap) wrap.style.display = 'flex';
 };
@@ -1025,11 +1036,13 @@ App.setUpsell = function(v, slot) {
   if (v && off) {
     if (yes) yes.textContent = '✓ Agregado';
     if (added) {
-      added.innerHTML = `✓ ¡Listo! Sumamos tu <strong>${off.nombre}</strong> a tu pedido (+${App.formatCOP(off.precio)}).`;
+      added.innerHTML = off.gratis
+        ? `🎁 ¡Listo! Te regalamos tus <strong>${off.nombre}</strong> por tu compra.`
+        : `✓ ¡Listo! Sumamos tu <strong>${off.nombre}</strong> a tu pedido (+${App.formatCOP(off.precio)}).`;
       added.style.display = 'block';
     }
   } else {
-    if (yes && off) yes.textContent = `Sí, agregar (+${App.formatCOP(off.precio)})`;
+    if (yes && off) yes.textContent = off.gratis ? 'Sí, quiero mi regalo 🎁' : `Sí, agregar (+${App.formatCOP(off.precio)})`;
     if (added) added.style.display = 'none';
   }
   App.toggleUpsell();
@@ -1044,11 +1057,11 @@ App.toggleUpsell = function() {
   const extras = [];
   let extraCents = 0;
   if (cbA && cbA.checked && App._coUpsell) {
-    extras.push(`${App._coUpsell.nombre} ${App.formatCOP(App._coUpsell.precio)}`);
+    extras.push(App._coUpsell.gratis ? `${App._coUpsell.nombre} (regalo 🎁)` : `${App._coUpsell.nombre} ${App.formatCOP(App._coUpsell.precio)}`);
     extraCents += App._coUpsell.precio * 100;
   }
   if (cbB && cbB.checked && App._coUpsellB) {
-    extras.push(`${App._coUpsellB.nombre} ${App.formatCOP(App._coUpsellB.precio)}`);
+    extras.push(App._coUpsellB.gratis ? `${App._coUpsellB.nombre} (regalo 🎁)` : `${App._coUpsellB.nombre} ${App.formatCOP(App._coUpsellB.precio)}`);
     extraCents += App._coUpsellB.precio * 100;
   }
   if (extras.length) {
@@ -1140,8 +1153,8 @@ App.submitCheckout = function(e) {
 
   let payCents = modoCarrito ? App.cart.total() * 100 : (App._coBaseCents || parsePrecio(precio) * 100);
   const extrasNombres = [];
-  if (addUpsellA) { payCents += App._coUpsell.precio * 100; extrasNombres.push(`${App._coUpsell.nombre} (${App.formatCOP(App._coUpsell.precio)})`); }
-  if (addUpsellB) { payCents += App._coUpsellB.precio * 100; extrasNombres.push(`${App._coUpsellB.nombre} (${App.formatCOP(App._coUpsellB.precio)})`); }
+  if (addUpsellA) { payCents += App._coUpsell.precio * 100; extrasNombres.push(App._coUpsell.gratis ? `${App._coUpsell.nombre} (regalo)` : `${App._coUpsell.nombre} (${App.formatCOP(App._coUpsell.precio)})`); }
+  if (addUpsellB) { payCents += App._coUpsellB.precio * 100; extrasNombres.push(App._coUpsellB.gratis ? `${App._coUpsellB.nombre} (regalo)` : `${App._coUpsellB.nombre} (${App.formatCOP(App._coUpsellB.precio)})`); }
   if (extrasNombres.length) {
     producto = `${producto}  +  ${extrasNombres.map(x => x.replace(/\s*\(.*\)$/, '')).join('  +  ')}`;
     precio   = `${App.formatCOP(payCents / 100)} — incluye ${extrasNombres.join(', ')}`;
