@@ -620,7 +620,7 @@ function precioInterrapidisimo(zona, pesoKg) {
 
 const ENVIO_TARIFAS = {
   metro:  { valor: 15000, op: 'Domiciliario propio' },
-  remoto: { valor: 54000, op: 'Envío aéreo' },
+  remoto: { valor: 54000, valorKit: 60000, op: 'Envío aéreo' },
 };
 
 /* ── BARRIOS DEL VALLE DE ABURRÁ (domicilio propio, tarifa plana por barrio) ──
@@ -721,12 +721,12 @@ App.pesoEnvio = function() {
     // se extiende la misma progresión (+3kg por Kit adicional: 1, 4, 7, 10…)
     // mientras se confirma con un envío real de 3+ Kits.
     const pesoKg = kitQty === 1 ? 1 : 3 * kitQty - 2;
-    return { pesoKg, nota: null };
+    return { pesoKg, nota: null, esKit: true };
   }
 
   // Sin Kit: Biblia/Cuaderno (solos o repetidos) y/o Caja de Promesas.
   const sube2kg = (pesadoQty >= 2) || (pesadoQty >= 1 && apilableQty >= 1) || (apilableQty >= 3);
-  return { pesoKg: sube2kg ? 2 : 1, nota: null };
+  return { pesoKg: sube2kg ? 2 : 1, nota: null, esKit: false };
 };
 
 // Calcula el envío según la categoría de la ciudad y el peso real del pedido.
@@ -734,7 +734,9 @@ App.pesoEnvio = function() {
 // (ver ENVIO_NOTA_KIT_MIXTO) y valor 0 (no se cobra envío en el pago en línea).
 // En zona "metro" (Valle de Aburrá), se usa el precio del barrio exacto que
 // haya elegido la clienta (ver BARRIOS_METRO / co-barrio-metro), plano sin
-// importar el peso — igual que "remoto" (envío aéreo a Amazonas).
+// importar el peso. En zona "remoto" (envío aéreo a Amazonas) también es
+// plano, excepto el Kit Mujer Divina, que por su tamaño cuesta $60.000 en
+// vez de los $54.000 del resto de productos (confirmado por Lina).
 App.calcularEnvio = function(zona, info) {
   if (typeof info === 'undefined') info = App.pesoEnvio();
   if (info.nota) return { valor: 0, op: null, nota: info.nota };
@@ -742,7 +744,10 @@ App.calcularEnvio = function(zona, info) {
     const barrioVal = parseInt(document.getElementById('co-barrio-metro')?.value || '', 10);
     return { valor: barrioVal || ENVIO_TARIFAS.metro.valor, op: ENVIO_TARIFAS.metro.op, nota: null };
   }
-  if (zona === 'remoto') return { valor: ENVIO_TARIFAS.remoto.valor, op: ENVIO_TARIFAS.remoto.op, nota: null };
+  if (zona === 'remoto') {
+    const valor = info.esKit ? ENVIO_TARIFAS.remoto.valorKit : ENVIO_TARIFAS.remoto.valor;
+    return { valor, op: ENVIO_TARIFAS.remoto.op, nota: null };
+  }
   const valor = precioInterrapidisimo(zona, info.pesoKg) ?? precioInterrapidisimo('municipal', info.pesoKg);
   return { valor, op: 'Interrapidísimo', nota: null };
 };

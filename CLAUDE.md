@@ -145,6 +145,8 @@ Wompi junto con el/los producto(s) — ya NO es contra entrega.
   | `metropolitano` | Capitales / ciudades principales (Bogotá, Cali, Popayán…) | $18.500 | $23.400 |
   | `municipal` | Resto de municipios (no capital) | $20.900 | $25.800 |
   | `remoto` | Amazonas (Leticia, Puerto Nariño) — sin acceso terrestre, envío aéreo (plana) | $54.000 | $54.000 |
+  > En `remoto`, el Kit Mujer Divina es la excepción: por su tamaño cuesta **$60.000** en vez
+  > de $54.000 (confirmado por Lina), sin importar que pese igual 1kg que el resto.
 - Tarifas base tomadas de guías reales de Interrapidísimo (jul 2026). Referencia completa
   (matriz + clasificador de ciudades) en `~/Downloads/Tarifas_Envio_Mujer_Divina.xlsx`.
 - El checkout muestra "Envío" y "Total a pagar" (`co-envio-info` / `co-total-row` en
