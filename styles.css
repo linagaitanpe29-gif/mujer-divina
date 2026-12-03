@@ -1091,6 +1091,18 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   font-weight: 700; padding: 6px 14px; border-radius: 20px;
   box-shadow: 0 4px 14px rgba(205,163,73,.4);
 }
+.kit-dark-gift-badge {
+  position: absolute; top: 20px; right: 20px;
+  background: var(--rose); color: var(--dark);
+  font-family: var(--f-sans); font-size: .62rem; letter-spacing: .8px; text-transform: uppercase;
+  font-weight: 700; padding: 7px 14px; border-radius: 20px;
+  box-shadow: 0 4px 14px rgba(58,28,37,.25);
+}
+@media (max-width: 600px) {
+  .kit-dark-badge, .kit-dark-gift-badge { font-size: .54rem; padding: 6px 11px; top: 14px; }
+  .kit-dark-badge { left: 14px; }
+  .kit-dark-gift-badge { right: 14px; }
+}
 .kit-dark-info {
   padding: 52px 48px; display: flex; flex-direction: column; justify-content: center;
 }
