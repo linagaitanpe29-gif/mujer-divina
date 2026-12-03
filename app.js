@@ -891,6 +891,7 @@ App.openCheckout = function(product, price, wompiUrl) {
   App._coBaseCents = parsePrecio(price) * 100;
   App.setUpsellOffer(App.upsellFor(product), 'a');
   App.setUpsellOffer(App.upsellForB(product), 'b');
+  App.setTraduccionVisible(/biblia|kit/i.test(product));
   const modal = document.getElementById('checkout-modal');
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -918,6 +919,7 @@ App.openCheckoutCarrito = function() {
   App._coBaseCents = App.cart.total() * 100;
   App.setUpsellOffer(App.upsellForCart(items), 'a');
   App.setUpsellOffer(App.upsellForCartB(items), 'b');
+  App.setTraduccionVisible(items.some(i => /biblia|kit/i.test(i.slug)));
   const modal = document.getElementById('checkout-modal');
   modal.style.display = 'flex';
   document.body.style.overflow = 'hidden';
@@ -991,6 +993,16 @@ App.upsellForCartB = function(items) {
   const has = s => items.some(i => new RegExp(s, 'i').test(i.slug));
   if (has('cuaderno') && !has('lapicero')) return App.UPSELLS.lapicero;
   return null;
+};
+
+// Muestra/oculta el selector de traducción (RVR 1960 / NVI) — solo aplica a
+// Biblia y Kit, que son los que la incluyen. Se resetea a RVR 1960 cada vez.
+App.setTraduccionVisible = function(visible) {
+  const wrap = document.getElementById('co-traduccion-wrap');
+  const sel = document.getElementById('co-traduccion');
+  if (!wrap) return;
+  wrap.style.display = visible ? '' : 'none';
+  if (sel) sel.value = 'RVR 1960';
 };
 
 // Configura la tarjeta del complemento (imagen, textos, precio) y la muestra u oculta.
@@ -1172,8 +1184,13 @@ App.submitCheckout = function(e) {
     ? `${precio} (envío no incluido — ${envInfo.nota})`
     : `${precio} + envío ${App.formatCOP(envioValor)} = ${App.formatCOP(payCents / 100)}`;
 
+  // Traducción de la Biblia (solo si el selector está visible — Biblia o Kit)
+  const tradWrap = document.getElementById('co-traduccion-wrap');
+  const traduccion = (tradWrap && tradWrap.style.display !== 'none')
+    ? document.getElementById('co-traduccion').value : '';
+
   const referencia = 'MD-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-  const pedido = { producto, precio, nombre, email_cliente: email, cel, cedula,
+  const pedido = { producto, precio, nombre, email_cliente: email, cel, cedula, traduccion,
     // Alias de la cédula por si la plantilla de EmailJS usa otro nombre de variable
     Cedula: cedula, cédula: cedula, documento: cedula,
     // Barrio como variable aparte (además de ir dentro de la dirección)
