@@ -683,7 +683,8 @@ const ENVIO_NOTA_KIT_MIXTO = 'El envío de este pedido se paga contra entrega (l
 // - "apilable" (Caja de Promesas): más compacta — 2 unidades siguen en 1kg,
 //   desde la 3ª unidad sube a 2kg.
 // - "liviano" (Índices Bíblicos, Lapicero MD): no agregan peso al paquete.
-// - Kit: caso aparte — solo pesa 1kg; 2 Kits ya pesan 4kg (confirmado).
+// - Kit: caso aparte — pesa 2kg cada uno (corregido: antes se cobraba como si
+//   1 Kit fuera 1kg, estaba mal); 2 Kits pesan 4kg (confirmado), lineal.
 const PESO_KIT      = /kit/i;
 const PESO_PESADO   = /biblia|cuaderno/i;
 const PESO_APILABLE = /promesas/i;
@@ -721,10 +722,9 @@ App.pesoEnvio = function() {
   if (kitQty > 0 && otherQty > 0) return { pesoKg: 0, nota: ENVIO_NOTA_KIT_MIXTO };
 
   if (kitQty > 0) {
-    // 1 Kit = 1kg, 2 Kits = 4kg (confirmados con envíos reales). Para 3 o más,
-    // se extiende la misma progresión (+3kg por Kit adicional: 1, 4, 7, 10…)
-    // mientras se confirma con un envío real de 3+ Kits.
-    const pesoKg = kitQty === 1 ? 1 : 3 * kitQty - 2;
+    // 1 Kit = 2kg, 2 Kits = 4kg (confirmados con envíos reales) — lineal, 2kg
+    // por cada Kit del pedido.
+    const pesoKg = 2 * kitQty;
     return { pesoKg, nota: null, esKit: true };
   }
 

@@ -135,16 +135,16 @@ del paquete** (`App.calcularEnvio` en `app.js`) y **se suma al total** que se co
 Wompi junto con el/los producto(s) — ya NO es contra entrega.
 
 - **Tamaño real del pedido** (`App.pesoEnvio` en `app.js`, categorías confirmadas por Lina
-  con sus envíos reales de Interrapidísimo — ya NO es un simple "Kit=2kg, resto=1kg"):
-  - Biblia/Cuaderno ("pesado") solos van en `1kg`, pero súmales cualquier otro producto
-    que no sea liviano (otra unidad de sí mismos, el otro, o una Caja de Promesas) y sube
-    a `2kg`.
+  con sus envíos reales de Interrapidísimo):
+  - Biblia/Cuaderno ("pesado") solos van en `1kg`. Súmales Índices o Lapicero y sigue en
+    `1kg` (no agregan peso). Súmales cualquier otro producto que sí pese (otra unidad de
+    sí mismos, el otro, o una Caja de Promesas) y sube a `2kg`.
   - Caja de Promesas ("apilable") es más compacta: 2 unidades siguen en `1kg`, desde la 3ª
     sube a `2kg`.
   - Índices Bíblicos y Lapicero MD ("liviano") no agregan peso al paquete.
-  - Kit: caso aparte — 1 Kit pesa `1kg`; 2 Kits ya pesan `4kg` (confirmado); de ahí para
-    arriba se extiende la misma progresión (+3kg por Kit adicional) hasta confirmar con un
-    envío real de 3+ Kits.
+  - Kit: caso aparte — pesa **2kg** cada uno (⚠️ corregido el 7 dic 2026: se estaba
+    cobrando como si 1 Kit fuera 1kg y estaba mal); 2 Kits pesan `4kg` (confirmado) — es
+    lineal, 2kg por cada Kit del pedido.
   - Kit + algún producto que sí pese (Biblia/Cuaderno/Promesas): caja mixta sin tarifa
     exacta — el envío queda a cobro de la transportadora (`ENVIO_NOTA_KIT_MIXTO`).
 - **Categorías** (campo `z` de cada municipio en `ciudades.js`) y tarifa
