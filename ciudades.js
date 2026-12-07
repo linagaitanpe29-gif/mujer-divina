@@ -1,7 +1,9 @@
 /* Municipios de Colombia (fuente: DANE) con su zona de envío.
    z: metro=Área Metro Medellín (domiciliario propio) · regional=Antioquia+Eje Cafetero ·
-   metropolitano=capitales/ciudades principales · municipal=resto de municipios.
-   Tarifa final = matriz categoría × tamaño (1kg/2kg) en app.js (ENVIO_TARIFAS).
+   metropolitano=capitales/ciudades principales · fronteriza=capitales de frontera con
+   2kg más caro que el resto de metropolitano (Arauca, Pasto, Cúcuta) · municipal=resto
+   de municipios.
+   Tarifa final = matriz categoría × tamaño (1kg/2kg) en app.js (TARIFA_INTERRAPIDISIMO).
    Generado automáticamente — no editar a mano. */
 const CIUDADES_CO = [
 {n:"Abejorral",d:"Antioquia",z:"regional"},
@@ -57,7 +59,7 @@ const CIUDADES_CO = [
 {n:"Aracataca",d:"Magdalena",z:"municipal"},
 {n:"Aranzazu",d:"Caldas",z:"regional"},
 {n:"Aratoca",d:"Santander",z:"municipal"},
-{n:"Arauca",d:"Arauca",z:"metropolitano"},
+{n:"Arauca",d:"Arauca",z:"fronteriza"},
 {n:"Arauquita",d:"Arauca",z:"municipal"},
 {n:"Arbeláez",d:"Cundinamarca",z:"municipal"},
 {n:"Arboleda",d:"Nariño",z:"municipal"},
@@ -146,7 +148,7 @@ const CIUDADES_CO = [
 {n:"Caimito",d:"Sucre",z:"municipal"},
 {n:"Cajamarca",d:"Tolima",z:"municipal"},
 {n:"Cajibío",d:"Cauca",z:"municipal"},
-{n:"Cajicá",d:"Cundinamarca",z:"municipal"},
+{n:"Cajicá",d:"Cundinamarca",z:"metropolitano"},
 {n:"Calamar",d:"Bolívar",z:"municipal"},
 {n:"Calamar",d:"Guaviare",z:"municipal"},
 {n:"Calarcá",d:"Quindío",z:"regional"},
@@ -197,7 +199,7 @@ const CIUDADES_CO = [
 {n:"Chaparral",d:"Tolima",z:"municipal"},
 {n:"Charalá",d:"Santander",z:"municipal"},
 {n:"Charta",d:"Santander",z:"municipal"},
-{n:"Chía",d:"Cundinamarca",z:"municipal"},
+{n:"Chía",d:"Cundinamarca",z:"metropolitano"},
 {n:"Chibolo",d:"Magdalena",z:"municipal"},
 {n:"Chibolo",d:"Magdalena",z:"municipal"},
 {n:"Chigorodó",d:"Antioquia",z:"regional"},
@@ -268,7 +270,7 @@ const CIUDADES_CO = [
 {n:"Cubarral",d:"Meta",z:"municipal"},
 {n:"Cucaita",d:"Boyacá",z:"municipal"},
 {n:"Cucunubá",d:"Cundinamarca",z:"municipal"},
-{n:"Cúcuta",d:"Norte de Santander",z:"metropolitano"},
+{n:"Cúcuta",d:"Norte de Santander",z:"fronteriza"},
 {n:"Cucutilla",d:"Norte de Santander",z:"municipal"},
 {n:"Cuítiva",d:"Boyacá",z:"municipal"},
 {n:"Cumaral",d:"Meta",z:"municipal"},
@@ -343,7 +345,7 @@ const CIUDADES_CO = [
 {n:"Enciso",d:"Santander",z:"municipal"},
 {n:"Entrerríos",d:"Antioquia",z:"regional"},
 {n:"Envigado",d:"Antioquia",z:"metro"},
-{n:"Facatativá",d:"Cundinamarca",z:"municipal"},
+{n:"Facatativá",d:"Cundinamarca",z:"metropolitano"},
 {n:"Falán",d:"Tolima",z:"municipal"},
 {n:"Filadelfia",d:"Caldas",z:"regional"},
 {n:"Filandia",d:"Quindío",z:"regional"},
@@ -366,7 +368,7 @@ const CIUDADES_CO = [
 {n:"Fuente de Oro",d:"Meta",z:"municipal"},
 {n:"Fundación",d:"Magdalena",z:"municipal"},
 {n:"Funes",d:"Nariño",z:"municipal"},
-{n:"Funza",d:"Cundinamarca",z:"municipal"},
+{n:"Funza",d:"Cundinamarca",z:"metropolitano"},
 {n:"Fúquene",d:"Cundinamarca",z:"municipal"},
 {n:"Fusagasugá",d:"Cundinamarca",z:"municipal"},
 {n:"Gachalá",d:"Cundinamarca",z:"municipal"},
@@ -664,7 +666,7 @@ const CIUDADES_CO = [
 {n:"Páramo",d:"Santander",z:"municipal"},
 {n:"Paratebueno",d:"Cundinamarca",z:"municipal"},
 {n:"Pasca",d:"Cundinamarca",z:"municipal"},
-{n:"Pasto",d:"Nariño",z:"metropolitano"},
+{n:"Pasto",d:"Nariño",z:"fronteriza"},
 {n:"Patía",d:"Cauca",z:"municipal"},
 {n:"Pauna",d:"Boyacá",z:"municipal"},
 {n:"Paya",d:"Boyacá",z:"municipal"},

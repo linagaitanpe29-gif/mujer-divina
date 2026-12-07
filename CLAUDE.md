@@ -134,21 +134,39 @@ La clienta elige su ciudad; el envío se calcula según **categoría del destino
 del paquete** (`App.calcularEnvio` en `app.js`) y **se suma al total** que se cobra por
 Wompi junto con el/los producto(s) — ya NO es contra entrega.
 
-- **Tamaño:** el pedido lleva **Kit** (en el carrito o como producto único) → `2kg`;
-  si son solo Biblia/Caja/Índices/Cuaderno → `1kg`. (`App.pedidoTieneKit`).
-- **Categorías** (campo `z` de cada municipio en `ciudades.js`) y tarifa (`ENVIO_TARIFAS`
-  en `app.js`), 1kg / 2kg:
+- **Tamaño real del pedido** (`App.pesoEnvio` en `app.js`, categorías confirmadas por Lina
+  con sus envíos reales de Interrapidísimo — ya NO es un simple "Kit=2kg, resto=1kg"):
+  - Biblia/Cuaderno ("pesado") solos van en `1kg`, pero súmales cualquier otro producto
+    que no sea liviano (otra unidad de sí mismos, el otro, o una Caja de Promesas) y sube
+    a `2kg`.
+  - Caja de Promesas ("apilable") es más compacta: 2 unidades siguen en `1kg`, desde la 3ª
+    sube a `2kg`.
+  - Índices Bíblicos y Lapicero MD ("liviano") no agregan peso al paquete.
+  - Kit: caso aparte — 1 Kit pesa `1kg`; 2 Kits ya pesan `4kg` (confirmado); de ahí para
+    arriba se extiende la misma progresión (+3kg por Kit adicional) hasta confirmar con un
+    envío real de 3+ Kits.
+  - Kit + algún producto que sí pese (Biblia/Cuaderno/Promesas): caja mixta sin tarifa
+    exacta — el envío queda a cobro de la transportadora (`ENVIO_NOTA_KIT_MIXTO`).
+- **Categorías** (campo `z` de cada municipio en `ciudades.js`) y tarifa
+  (`TARIFA_INTERRAPIDISIMO` + `ENVIO_TARIFAS` en `app.js`), 1kg / 2kg:
   | Categoría (`z`) | Cubre | 1kg | 2kg |
   |-----------|-------|------|------|
   | `metro` | Área Metro Medellín — domiciliario propio (plana) | $15.000 | $15.000 |
-  | `regional` | Antioquia (resto) + Eje Cafetero (Quindío, Risaralda, Caldas) | $12.500 | $16.900 |
-  | `metropolitano` | Capitales / ciudades principales (Bogotá, Cali, Popayán…) | $18.500 | $23.400 |
-  | `municipal` | Resto de municipios (no capital) | $20.900 | $25.800 |
+  | `regional` | Antioquia (resto) + Eje Cafetero (Quindío, Risaralda, Caldas) | $13.500 | $17.900 |
+  | `metropolitano` | Capitales / ciudades principales (Bogotá, Cali, Barranquilla…) | $19.500 | $24.400 |
+  | `fronteriza` | Capitales de frontera con 2kg más caro (Arauca, Pasto, Cúcuta) | $19.500 | $27.500 |
+  | `municipal` | Resto de municipios (no capital) | $21.900 | $26.800 |
   | `remoto` | Amazonas (Leticia, Puerto Nariño) — sin acceso terrestre, envío aéreo (plana) | $54.000 | $54.000 |
   > En `remoto`, el Kit Mujer Divina es la excepción: por su tamaño cuesta **$60.000** en vez
   > de $54.000 (confirmado por Lina), sin importar que pese igual 1kg que el resto.
-- Tarifas base tomadas de guías reales de Interrapidísimo (jul 2026). Referencia completa
-  (matriz + clasificador de ciudades) en `~/Downloads/Tarifas_Envio_Mujer_Divina.xlsx`.
+- Tarifas actualizadas el 7 dic 2026 con un listado real de Lina (ciudades de Antioquia,
+  Cundinamarca/Bogotá y capitales de otros departamentos), +$1.000 sobre la tabla anterior
+  de jul 2026. Al revisarlo salieron 2 correcciones de clasificación, no solo de precio:
+  Chía/Cajicá/Facatativá/Funza estaban en `municipal` pero cobran igual que Bogotá
+  (`metropolitano`), y Arauca/Pasto/Cúcuta necesitaban su propia categoría (`fronteriza`)
+  por su 2kg más caro. Si llegan más ciudades con precio real que no calce con su categoría
+  actual, es señal de que falta reclasificarlas o crear otra categoría — no asumir que el
+  cobro ya está bien solo porque la ciudad tiene una zona asignada.
 - El checkout muestra "Envío" y "Total a pagar" (`co-envio-info` / `co-total-row` en
   `index.html`, actualizados por `App.updateEnvio` / `App.actualizarTotalPagar`) apenas
   se elige la ciudad, y se recalculan si la clienta agrega el complemento (cross-sell).

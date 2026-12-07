@@ -585,23 +585,27 @@ document.addEventListener('DOMContentLoaded', () => App.init());
 App._coWompi = '#';
 
 /* Tarifas de envío (COP) por CATEGORÍA de destino (campo `z` en ciudades.js) × TAMAÑO
-   del paquete. tamaño = '2kg' si el pedido lleva Kit; si no, '1kg' (Biblia/Caja/Índices).
-   Tarifas reales tomadas de guías de Interrapidísimo (jul 2026). El envío se SUMA
-   al total y se cobra en línea junto con el producto. */
+   real del paquete (ver App.pesoEnvio más abajo — ya no es un simple "Kit=2kg, resto=1kg").
+   Tarifas reales tomadas de guías de Interrapidísimo, actualizadas el 7 dic 2026 con un
+   listado real de Lina. El envío se SUMA al total y se cobra en línea junto con el producto. */
 // Tarifas Interrapidísimo (mensajería expresa, tarifario oficial vigente desde
 // el 30/jun/2026) + margen fijo de $900 que ya traía el tarifario anterior de
 // Lina en 1kg/2kg (se mantiene igual en 4kg, para 2 Kits). metro y remoto son
 // planos (domiciliario propio / envío aéreo), no dependen del peso.
-// Tarifario oficial de Interrapidísimo (vigente desde 30/jun/2026): valor del
-// primer kilo + cuánto sube cada kilo adicional por zona. La tabla oficial no
-// publica incrementos más allá del último que se indica (regional llega a 4kg,
-// metropolitano/municipal a 5kg) — si un pedido pesa más, se sigue sumando ese
+// Tarifario oficial de Interrapidísimo: valor del primer kilo + cuánto sube
+// cada kilo adicional por zona. La tabla oficial no publica incrementos más
+// allá del último que se indica — si un pedido pesa más, se sigue sumando ese
 // ÚLTIMO incremento conocido para cada kilo de más. Se suma el margen fijo de
-// $900 que ya traía el tarifario anterior de Lina (calzaba igual en 1kg y 2kg).
+// $900 que ya traía el tarifario anterior de Lina.
+// ⚠️ Actualizado el 7 dic 2026 con el listado real que pasó Lina (+$1.000 en
+// 1kg/2kg sobre la tabla anterior, confirmado contra varias ciudades reales).
+// "fronteriza" es zona nueva para Arauca/Pasto/Cúcuta: el 2kg les sale bastante
+// más caro que al resto de metropolitano (confirmado con su guía real).
 const TARIFA_INTERRAPIDISIMO = {
-  regional:      { inicial: 11600, incrementos: [4400, 5900, 7700] },
-  metropolitano: { inicial: 17600, incrementos: [4900, 6100, 8000, 9200] },
-  municipal:     { inicial: 20000, incrementos: [4900, 6100, 8000, 9200] },
+  regional:      { inicial: 12600, incrementos: [4400, 5900, 7700] },
+  metropolitano: { inicial: 18600, incrementos: [4900, 6100, 8000, 9200] },
+  fronteriza:    { inicial: 18600, incrementos: [8000] },
+  municipal:     { inicial: 21000, incrementos: [4900, 6100, 8000, 9200] },
 };
 const MARGEN_ENVIO = 900;
 
