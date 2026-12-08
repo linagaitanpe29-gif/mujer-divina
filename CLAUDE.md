@@ -124,10 +124,14 @@ create policy "insert publico" on pedidos
 | Producto | Precio | Link de pago Wompi (referencia) |
 |----------|--------|--------------------|
 | Caja de Promesas | $85.000 | `checkout.wompi.co/l/Ner44D` |
-| La Santa Biblia | $129.000 | `checkout.wompi.co/l/dCxbkY` |
+| La Santa Biblia | $139.000 | `checkout.wompi.co/l/dCxbkY` |
 | Cuaderno Devocional | $59.000 | `checkout.wompi.co/l/sdzyIS` |
 | Índices Bíblicos | $29.000 | `checkout.wompi.co/l/OQFMxx` |
-| Kit Mujer Divina | $269.000 | `checkout.wompi.co/l/dRw8pT` |
+| Kit Mujer Divina | $279.000 | `checkout.wompi.co/l/dRw8pT` |
+
+> ⚠️ **8 dic 2026:** Biblia y Kit subieron +$10.000 (Biblia $129.000→$139.000, Kit
+> $269.000→$279.000). En ese momento la Biblia estaba en lista de espera y el Kit
+> agotado — revisar si ese estado sigue vigente al leer esto.
 
 ### Envío (se cobra en línea, sumado al pago — según ciudad × contenido del carrito)
 La clienta elige su ciudad; el envío se calcula según **categoría del destino × tamaño
