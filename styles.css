@@ -1156,6 +1156,10 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   transition: opacity .2s;
 }
 .kit-dark-cta:hover { opacity: .88; }
+.kit-dark-cta.prod-cta-disabled {
+  background: #E8DCDF; color: var(--text-mid); cursor: not-allowed; animation: none;
+}
+.kit-dark-cta.prod-cta-disabled:hover { background: #E8DCDF; opacity: 1; }
 .kit-dark-note {
   font-size: .68rem; color: rgba(253,253,248,.55);
   text-align: center; font-family: var(--f-sans);

@@ -1431,19 +1431,25 @@ App.decorarTienda = function() {
     const slug = card.getAttribute('data-slug');
     const cta = card.querySelector('.prod-cta, .kit-dark-cta');
     if (!cta) return;
+    const agotado = !!card.querySelector('.prod-soldout, .kit-soldout');
     // Botón "Agregar al carrito" (onclick inline para que también funcione en el clon)
-    const addBtn = document.createElement('button');
-    addBtn.type = 'button';
-    addBtn.className = 'btn prod-addcart';
-    addBtn.textContent = '🛒 Agregar al carrito';
-    addBtn.setAttribute('onclick', `App.cart.add('${slug}')`);
-    cta.insertAdjacentElement('afterend', addBtn);
+    // — se omite si el producto está agotado, para que no se pueda colar por el carrito.
+    let anclaRow = cta;
+    if (!agotado) {
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.className = 'btn prod-addcart';
+      addBtn.textContent = '🛒 Agregar al carrito';
+      addBtn.setAttribute('onclick', `App.cart.add('${slug}')`);
+      cta.insertAdjacentElement('afterend', addBtn);
+      anclaRow = addBtn;
+    }
 
     const row = document.createElement('div');
     row.className = 'prod-share-row';
     row.innerHTML =
       `<a class="prod-verlink" href="#/producto/${slug}">Ver página del producto →</a>`;
-    addBtn.insertAdjacentElement('afterend', row);
+    anclaRow.insertAdjacentElement('afterend', row);
 
     // Al dar clic sobre la foto principal o el nombre, se abre la página del producto
     const abrir = () => { window.location.hash = '/producto/' + slug; };
