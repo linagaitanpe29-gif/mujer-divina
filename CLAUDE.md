@@ -147,7 +147,7 @@ Wompi junto con el/los producto(s) — ya NO es contra entrega.
     sí mismos, el otro, o una Caja de Promesas) y sube a `2kg`.
   - Caja de Promesas ("apilable") es más compacta: 2 unidades siguen en `1kg`, desde la 3ª
     sube a `2kg`.
-  - Índices Bíblicos y Lapicero MD ("liviano") no agregan peso al paquete.
+  - Índices Bíblicos y Lapicero Dorado ("liviano") no agregan peso al paquete.
   - Kit: caso aparte — pesa **2kg** cada uno (⚠️ corregido el 7 dic 2026: se estaba
     cobrando como si 1 Kit fuera 1kg y estaba mal); 2 Kits pesan `4kg` (confirmado) — es
     lineal, 2kg por cada Kit del pedido.

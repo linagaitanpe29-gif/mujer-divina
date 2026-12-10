@@ -682,7 +682,7 @@ const ENVIO_NOTA_KIT_MIXTO = 'El envío de este pedido se paga contra entrega (l
 //   una Caja de Promesas— ya sube el paquete a 2kg.
 // - "apilable" (Caja de Promesas): más compacta — 2 unidades siguen en 1kg,
 //   desde la 3ª unidad sube a 2kg.
-// - "liviano" (Índices Bíblicos, Lapicero MD): no agregan peso al paquete.
+// - "liviano" (Índices Bíblicos, Lapicero Dorado): no agregan peso al paquete.
 // - Kit: caso aparte — pesa 2kg cada uno (corregido: antes se cobraba como si
 //   1 Kit fuera 1kg, estaba mal); 2 Kits pesan 4kg (confirmado), lineal.
 const PESO_KIT      = /kit/i;
@@ -955,10 +955,10 @@ App.UPSELLS = {
     desc: 'Para acompañar tus devocionales en la mañana y recibir la Palabra de Dios que Él tiene para ti ese día.'
   },
   lapicero: {
-    slug: 'lapicero-md', nombre: 'Lapicero MD', precio: 12000,
+    slug: 'lapicero-md', nombre: 'Lapicero Dorado', precio: 12000,
     img: 'fotos/productos/lapicero-md.jpg',
-    tit: '¿Quieres agregar tu Lapicero MD? ✒️',
-    desc: 'El lapicero dorado con grabado "Mujer Divina", perfecto para escribir en tu Cuaderno Devocional.'
+    tit: '¿Quieres agregar tu Lapicero Dorado? ✒️',
+    desc: 'El lapicero dorado, perfecto para escribir en tu Cuaderno Devocional.'
   }
 };
 
