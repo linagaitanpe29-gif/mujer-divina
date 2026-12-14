@@ -216,12 +216,11 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   color: rgba(255,255,242,.88); letter-spacing: .3px; margin: 0 0 6px;
   text-shadow: 0 1px 8px rgba(58,28,37,.25);
 }
-/* Edición de Navidad: itálica más gruesa, con el borde marcado */
+/* Edición de Navidad: itálica, gruesa, vinotinto sólido (sin blanco ni borde) */
 .hero-subtitle-xmas {
-  font-weight: 700; font-size: clamp(1.15rem, 3vw, 1.5rem);
-  color: var(--ivory);
-  -webkit-text-stroke: .4px var(--xmas-burgundy);
-  text-shadow: 0 1px 1px var(--xmas-burgundy), 0 2px 14px rgba(58,28,37,.35);
+  font-style: italic; font-weight: 700; font-size: clamp(1.15rem, 3vw, 1.5rem);
+  color: var(--xmas-burgundy);
+  text-shadow: 0 1px 10px rgba(255,255,242,.55);
 }
 
 /* Versículo abierto sobre fondo rosa — texto blanco */
@@ -516,6 +515,15 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   box-shadow: 0 5px 20px rgba(205,163,73,.4);
 }
 .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(205,163,73,.52); opacity: .92; }
+/* Edición de Navidad: rosado + vinotinto en vez de dorado (botones de compra) */
+.btn-xmas {
+  background: linear-gradient(120deg, var(--rose-intense) 0%, var(--xmas-burgundy-lt) 50%, var(--xmas-burgundy) 100%);
+  background-size: 200% auto;
+  animation: shimmer 2.8s linear infinite;
+  color: var(--ivory);
+  box-shadow: 0 5px 20px rgba(107,18,38,.4);
+}
+.btn-xmas:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(107,18,38,.52); opacity: .92; }
 .btn-outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
 .btn-outline:hover { background: var(--gold-faint); transform: translateY(-2px); }
 .btn-outline-light { background: transparent; color: var(--ivory); border: 1.5px solid rgba(255,255,242,.5); }
@@ -1171,9 +1179,10 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   padding: 4px 10px; border-radius: 20px; font-weight: 700;
 }
 .kit-dark-cta {
-  background: linear-gradient(120deg, #B8892A 0%, #E8C96A 35%, #CDA349 60%, #B8892A 100%);
+  /* Edición de Navidad: rosado + vinotinto en vez de dorado */
+  background: linear-gradient(120deg, var(--rose-intense) 0%, var(--xmas-burgundy-lt) 50%, var(--xmas-burgundy) 100%);
   background-size: 200% auto; animation: shimmer 3s linear infinite;
-  color: #3A1C25; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ivory); font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
   font-size: .78rem; padding: 16px 32px; border-radius: 50px; border: none;
   cursor: pointer; width: 100%; margin-bottom: 12px;
   transition: opacity .2s;
@@ -2502,7 +2511,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .tienda-sep-text-xmas strong { color: var(--xmas-burgundy); font-weight: 700; }
 .tienda-sep .orn-line { height: 2px; background: var(--xmas-burgundy-lt); max-width: 54px; }
 .tienda-sep .orn-dia { background: var(--xmas-burgundy); width: 7px; height: 7px; }
-.tienda-sep .gold-bar { height: 2.5px; background: linear-gradient(90deg, var(--xmas-burgundy), var(--gold)); width: 44px; }
+.tienda-sep .gold-bar { height: 2.5px; background: linear-gradient(90deg, var(--xmas-burgundy), var(--rose)); width: 44px; }
 .tienda-sep-link { cursor: pointer; transition: opacity .2s; }
 .tienda-sep-link:hover { opacity: .82; }
 .tienda-sep-cta {
