@@ -23,6 +23,9 @@ a   { text-decoration: none; color: inherit; }
   --text-mid:   #9C6D7A;
   --text-lt:    #C4A0A8;
   --dark:       #3A1C25;
+  /* Edición de Navidad (temporal) — burdeos más intenso que --rose-intense */
+  --xmas-burgundy: #6B1226;
+  --xmas-burgundy-lt: #8C2B45;
   --white:      #FFFFFF;
 
   --f-title:  'Marcellus', serif;
@@ -145,6 +148,9 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 .orn-light .orn-line { background: rgba(255,255,242,.45); }
 .orn-light .orn-dia  { background: #F0D97A; }
+/* Edición de Navidad: bordes del hero un poco más gruesos */
+.tienda-hero .orn-light .orn-line { height: 2px; }
+.tienda-hero .orn-light .orn-dia  { width: 7px; height: 7px; }
 
 .gold-bar {
   width: 32px; height: 1.5px;
@@ -209,6 +215,13 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   font-size: clamp(1.05rem, 2.8vw, 1.3rem);
   color: rgba(255,255,242,.88); letter-spacing: .3px; margin: 0 0 6px;
   text-shadow: 0 1px 8px rgba(58,28,37,.25);
+}
+/* Edición de Navidad: itálica más gruesa, con el borde marcado */
+.hero-subtitle-xmas {
+  font-weight: 700; font-size: clamp(1.15rem, 3vw, 1.5rem);
+  color: var(--ivory);
+  -webkit-text-stroke: .4px var(--xmas-burgundy);
+  text-shadow: 0 1px 1px var(--xmas-burgundy), 0 2px 14px rgba(58,28,37,.35);
 }
 
 /* Versículo abierto sobre fondo rosa — texto blanco */
@@ -782,7 +795,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   text-align: center; padding: 10px 16px;
   font-family: var(--f-sans); font-size: .72rem; font-weight: 600;
   letter-spacing: .14em; text-transform: uppercase; color: var(--gold-pale);
-  background: var(--rose-intense); border-bottom: 1px solid rgba(205,163,73,.4);
+  background: var(--xmas-burgundy); border-bottom: 1px solid rgba(205,163,73,.4);
 }
 @media (max-width: 600px) {
   .xmas-topstrip { font-size: .64rem; padding: 9px 14px; letter-spacing: .08em; }
@@ -815,7 +828,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 .tienda-banner {
   position: relative; overflow: hidden;
   border-radius: 20px; margin: 0 auto;
-  max-width: 540px; aspect-ratio: 4/5;
+  max-width: 860px; aspect-ratio: 4/5;
   box-shadow: 0 12px 48px rgba(195,137,151,.22);
 }
 .tienda-slides { display: flex; height: 100%; transition: transform .6s cubic-bezier(.22,1,.36,1); }
@@ -1058,7 +1071,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 
   .quote-section { padding: 44px var(--px); }
 
-  .tienda-banner { border-radius: 14px; aspect-ratio: 4/5; max-width: 420px; }
+  .tienda-banner { border-radius: 14px; aspect-ratio: 4/5; }
   .prod-card { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
   .prod-card-reverse { direction: ltr; }
   .prod-gallery-main { aspect-ratio: 3/4; min-height: 340px; }
@@ -2484,6 +2497,12 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
   color: var(--text); line-height: 1.45; margin: 16px 0 0;
 }
 .tienda-sep-text strong { color: var(--gold); font-weight: 400; }
+/* Edición de Navidad: texto vinotinto + bordes/divisores más marcados */
+.tienda-sep-text-xmas { color: var(--xmas-burgundy); font-weight: 600; }
+.tienda-sep-text-xmas strong { color: var(--xmas-burgundy); font-weight: 700; }
+.tienda-sep .orn-line { height: 2px; background: var(--xmas-burgundy-lt); max-width: 54px; }
+.tienda-sep .orn-dia { background: var(--xmas-burgundy); width: 7px; height: 7px; }
+.tienda-sep .gold-bar { height: 2.5px; background: linear-gradient(90deg, var(--xmas-burgundy), var(--gold)); width: 44px; }
 .tienda-sep-link { cursor: pointer; transition: opacity .2s; }
 .tienda-sep-link:hover { opacity: .82; }
 .tienda-sep-cta {
