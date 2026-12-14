@@ -23,9 +23,11 @@ a   { text-decoration: none; color: inherit; }
   --text-mid:   #9C6D7A;
   --text-lt:    #C4A0A8;
   --dark:       #3A1C25;
-  /* Edición de Navidad (temporal) — burdeos más intenso que --rose-intense */
-  --xmas-burgundy: #6B1226;
-  --xmas-burgundy-lt: #8C2B45;
+  /* Edición de Navidad (temporal) — burdeos vibrante, protagonista de la edición */
+  --xmas-burgundy: #9B1B45;
+  --xmas-burgundy-lt: #C23D6B;
+  --xmas-burgundy-pale: #E7B9C8;
+  --xmas-burgundy-faint: #FBEEF2;
   --white:      #FFFFFF;
 
   --f-title:  'Marcellus', serif;
@@ -157,6 +159,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   background: linear-gradient(90deg, var(--gold), var(--gold-lt));
   margin: 12px auto 0; border-radius: 2px;
 }
+.gold-bar-xmas { background: linear-gradient(90deg, var(--xmas-burgundy), var(--xmas-burgundy-lt)); }
 .gold-bar-light {
   background: linear-gradient(90deg, rgba(240,217,122,.7), rgba(240,217,122,.3));
 }
@@ -530,6 +533,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 .btn-outline-light:hover { background: rgba(255,255,242,.1); transform: translateY(-2px); }
 .center { text-align: center; }
 .mt-6 { margin-top: 28px; }
+.nowrap { white-space: nowrap; }
 
 /* ═══════════════════════════════════════════════════
    DEVOCIONAL INDIVIDUAL
@@ -810,6 +814,27 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 
 /* ═══════════════════════════════════════════════════
+   TIENDA — BANNER BONO (Masterclass + Prayer Board, edición de Navidad)
+   ═══════════════════════════════════════════════════ */
+.xmas-bonus-banner {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  max-width: 720px; margin: 0 auto 28px; padding: 16px 26px;
+  background: linear-gradient(135deg, var(--xmas-burgundy-faint), var(--blush));
+  border: 1px solid var(--xmas-burgundy-pale); border-radius: 16px;
+  box-shadow: 0 4px 18px rgba(155,27,69,.15);
+}
+.xmas-bonus-banner-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+.xmas-bonus-banner-text {
+  font-family: var(--f-sans); font-size: .92rem; color: var(--dark);
+  line-height: 1.5; margin: 0; text-align: center;
+}
+.xmas-bonus-banner-text strong { color: var(--xmas-burgundy); }
+@media (max-width: 600px) {
+  .xmas-bonus-banner { padding: 14px 18px; gap: 8px; margin: 0 auto 22px; }
+  .xmas-bonus-banner-text { font-size: .82rem; }
+}
+
+/* ═══════════════════════════════════════════════════
    TIENDA — BANNER CAROUSEL
    ═══════════════════════════════════════════════════ */
 .tienda-banner {
@@ -904,7 +929,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   color: var(--xmas-burgundy); font-weight: 400; line-height: 1.15; margin-bottom: 12px;
 }
 .prod-orn { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
-.prod-orn .orn-dia { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .8; }
+.prod-orn .orn-dia { width: 5px; height: 5px; background: var(--xmas-burgundy); transform: rotate(45deg); opacity: .8; }
 .prod-desc { font-family: var(--f-sans); font-size: .92rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 18px; }
 .prod-features {
   list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 28px;
@@ -1132,7 +1157,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,242,.2);
 }
 .kit-dark-list li:last-child { border-bottom: none; }
-.kit-dark-gift { color: var(--gold-lt); font-size: .78rem; margin-left: 6px; }
+.kit-dark-gift { color: var(--xmas-burgundy-lt); font-size: .78rem; margin-left: 6px; }
 
 .kit-dark-price-wrap { margin-bottom: 24px; }
 .kit-dark-before {
@@ -1232,28 +1257,28 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   color: var(--text); background: #fff; outline: none;
   transition: border-color .2s;
 }
-.co-field input:focus { border-color: var(--gold); }
+.co-field input:focus { border-color: var(--xmas-burgundy); }
 .co-field input::placeholder { color: rgba(90,60,70,.35); }
 .co-field select {
   border: 1.5px solid rgba(205,163,73,.25); border-radius: 12px;
   padding: 12px 40px 12px 14px; font-size: .95rem; font-family: var(--f-sans);
   color: var(--text); background: var(--gold-faint); outline: none;
   transition: border-color .2s, box-shadow .2s; appearance: none; width: 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23CDA349' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%239B1B45' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 14px center;
   cursor: pointer; letter-spacing: .01em;
 }
-.co-field select:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(205,163,73,.12); }
+.co-field select:focus { border-color: var(--xmas-burgundy); box-shadow: 0 0 0 3px rgba(155,27,69,.12); }
 .co-field select option { background: #fff; color: var(--text); }
-.co-field select optgroup { color: var(--gold); font-weight: 600; font-size: .82rem; letter-spacing: .04em; }
+.co-field select optgroup { color: var(--xmas-burgundy); font-weight: 600; font-size: .82rem; letter-spacing: .04em; }
 .co-envio-info {
   display: flex; align-items: center; gap: 10px;
-  background: var(--gold-faint); border: 1px solid var(--gold-pale);
+  background: var(--xmas-burgundy-faint); border: 1px solid var(--xmas-burgundy-pale);
   border-radius: 10px; padding: 10px 14px;
 }
 .co-envio-label { font-family: var(--f-sans); font-size: .85rem; color: var(--text-mid); }
-.co-envio-precio { font-family: var(--f-title); font-size: 1.2rem; color: var(--gold); }
-.co-total-row { background: var(--gold); border-color: var(--gold); }
+.co-envio-precio { font-family: var(--f-title); font-size: 1.2rem; color: var(--xmas-burgundy); }
+.co-total-row { background: var(--xmas-burgundy); border-color: var(--xmas-burgundy); }
 .co-total-row .co-envio-label { color: #fff; font-size: .9rem; }
 .co-total-row .co-envio-precio { color: #fff; font-size: 1.35rem; }
 .co-field textarea {
@@ -1262,7 +1287,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   color: var(--text); background: #fff; outline: none; resize: vertical;
   transition: border-color .2s; width: 100%;
 }
-.co-field textarea:focus { border-color: var(--gold); }
+.co-field textarea:focus { border-color: var(--xmas-burgundy); }
 .co-field textarea::placeholder { color: rgba(90,60,70,.35); }
 
 /* Buscador de ciudad con autocompletado */
@@ -1279,7 +1304,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   padding: 10px 12px; border-radius: 8px; cursor: pointer;
   font-family: var(--f-sans); transition: background .15s;
 }
-.co-ac-item:hover { background: var(--gold-faint); }
+.co-ac-item:hover { background: var(--xmas-burgundy-faint); }
 .co-ac-city { color: var(--text); font-size: .95rem; }
 .co-ac-dep { color: var(--text-mid); font-size: .78rem; }
 .co-ac-empty {
@@ -1296,10 +1321,10 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   padding: 12px 34px 12px 12px; font-size: .92rem; font-family: var(--f-sans);
   color: var(--text); background: var(--gold-faint); outline: none;
   appearance: none; cursor: pointer; flex: 1 1 130px; min-width: 120px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23CDA349' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%239B1B45' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: right 12px center;
 }
-.co-dir-grid select:focus { border-color: var(--gold); }
+.co-dir-grid select:focus { border-color: var(--xmas-burgundy); }
 .co-dir-grid input { flex: 1 1 70px; min-width: 60px; }
 .co-dir-grid #co-via-num { flex: 1 1 110px; min-width: 90px; }
 .co-dir-sep {
@@ -1326,7 +1351,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   font-family: var(--f-sans); font-size: .78rem; color: var(--text-mid); line-height: 1.35;
 }
 .co-aviso {
-  background: var(--gold-faint); border: 1px solid var(--gold-pale);
+  background: var(--xmas-burgundy-faint); border: 1px solid var(--xmas-burgundy-pale);
   border-radius: 12px; padding: 12px 14px; margin-top: 4px;
 }
 .co-aviso p {
@@ -1373,7 +1398,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
   font-family: var(--f-sans); font-size: .92rem; font-weight: 600;
   letter-spacing: .02em; cursor: pointer; transition: all .2s;
 }
-.prod-addcart:hover { background: var(--gold-faint); }
+.prod-addcart:hover { background: var(--xmas-burgundy-faint); }
 .s-kit-dark .prod-addcart { color: #fff; border-color: rgba(255,255,255,.5); }
 .s-kit-dark .prod-addcart:hover { background: rgba(255,255,255,.12); }
 
@@ -1415,13 +1440,13 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .cart-item-img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; }
 .cart-item-info { flex: 1; min-width: 0; }
 .cart-item-name { margin: 0 0 2px; font-family: var(--f-sans); font-size: .92rem; color: var(--text); }
-.cart-item-price { margin: 0 0 8px; font-family: var(--f-title); font-size: 1rem; color: var(--gold); }
+.cart-item-price { margin: 0 0 8px; font-family: var(--f-title); font-size: 1rem; color: var(--xmas-burgundy); }
 .cart-qty { display: inline-flex; align-items: center; gap: 12px; }
 .cart-qty button {
-  width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold-pale);
+  width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--xmas-burgundy-pale);
   background: #fff; color: var(--text); font-size: 1rem; cursor: pointer; line-height: 1;
 }
-.cart-qty button:hover { border-color: var(--gold); }
+.cart-qty button:hover { border-color: var(--xmas-burgundy); }
 .cart-qty span { font-family: var(--f-sans); font-size: .95rem; min-width: 16px; text-align: center; }
 .cart-item-remove { background: none; border: none; color: var(--text-mid); font-size: .9rem; cursor: pointer; align-self: flex-start; }
 .cart-item-remove:hover { color: var(--rose-deep); }
@@ -1429,7 +1454,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 16px; padding: 30px; text-align: center; font-family: var(--f-sans); color: var(--text-mid);
 }
-.cart-foot { padding: 18px 22px 22px; border-top: 1px solid var(--gold-pale); }
+.cart-foot { padding: 18px 22px 22px; border-top: 1px solid var(--xmas-burgundy-pale); }
 .cart-total-row {
   display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 4px;
   font-family: var(--f-sans); font-size: 1rem; color: var(--text);
@@ -2253,13 +2278,13 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .kit-dark-img img { filter: none; }
 .kit-dark-title { color: var(--xmas-burgundy); text-shadow: none; }
 .kit-dark-desc { color: var(--text-mid); }
-.kit-dark-list li { color: var(--text); border-bottom-color: var(--gold-pale); }
+.kit-dark-list li { color: var(--text); border-bottom-color: var(--xmas-burgundy-pale); }
 .kit-dark-before { color: var(--text-mid); font-size: .95rem; }
 .kit-dark-price { color: var(--dark); text-shadow: none; }
 .kit-dark-saving { background: var(--gold-faint); border-color: var(--gold-pale); color: var(--gold); }
 .kit-dark-note { color: var(--text-mid); }
 .s-kit-dark .prod-addcart { color: var(--text); border-color: var(--gold); }
-.s-kit-dark .prod-addcart:hover { background: var(--gold-faint); }
+.s-kit-dark .prod-addcart:hover { background: var(--xmas-burgundy-faint); }
 
 /* ══════════════════════════════════════════════════════
    PROGRAMA MUJER DIVINA (curso)
@@ -2395,16 +2420,16 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .co-upsell2-body { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
 .co-upsell2-tit { font-family: var(--f-title); font-size: 1.12rem; color: var(--dark); line-height: 1.2; }
 .co-upsell2-desc { font-family: var(--f-sans); font-size: .82rem; color: var(--text-mid); line-height: 1.45; }
-.co-upsell2-desc strong { color: var(--gold); }
+.co-upsell2-desc strong { color: var(--xmas-burgundy); }
 .co-upsell2-btns { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
 .co-upsell2-yes, .co-upsell2-no {
   font-family: var(--f-sans); font-size: .85rem; font-weight: 600; cursor: pointer;
-  border-radius: 999px; padding: 9px 16px; border: 1.5px solid var(--gold);
+  border-radius: 999px; padding: 9px 16px; border: 1.5px solid var(--xmas-burgundy);
   transition: all .18s; white-space: nowrap;
 }
-.co-upsell2-yes { background: var(--gold); color: #fff; }
+.co-upsell2-yes { background: var(--xmas-burgundy); color: #fff; }
 .co-upsell2-yes:hover { filter: brightness(1.05); }
-.co-upsell2-yes.active { box-shadow: 0 0 0 3px rgba(205,163,73,.3); transform: translateY(-1px); }
+.co-upsell2-yes.active { box-shadow: 0 0 0 3px rgba(155,27,69,.3); transform: translateY(-1px); }
 .co-upsell2-no { background: #fff; color: var(--text-mid); border-color: rgba(155,109,122,.4); }
 .co-upsell2-no:hover { background: #faf6f7; }
 .co-upsell2-no.active { background: var(--text-mid); color: #fff; border-color: var(--text-mid); }
@@ -2478,7 +2503,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 }
 .tienda-sep-text strong { color: var(--gold); font-weight: 400; }
 /* Edición de Navidad: texto vinotinto + bordes/divisores más marcados */
-.tienda-sep-text-xmas { color: var(--xmas-burgundy); font-weight: 600; }
+.tienda-sep-text-xmas { color: var(--xmas-burgundy); font-weight: 700; font-style: italic; }
 .tienda-sep-text-xmas strong { color: var(--xmas-burgundy); font-weight: 700; }
 .tienda-sep .orn-line { height: 2px; background: var(--xmas-burgundy-lt); max-width: 54px; }
 .tienda-sep .orn-dia { background: var(--xmas-burgundy); width: 7px; height: 7px; }
