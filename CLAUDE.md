@@ -130,10 +130,16 @@ create policy "insert publico" on pedidos
 | Kit Mujer Divina | $279.000 | `checkout.wompi.co/l/dRw8pT` |
 
 > ⚠️ **8 dic 2026:** Biblia y Kit subieron +$10.000 (Biblia $129.000→$139.000, Kit
-> $269.000→$279.000). Ambos están en **lista de espera** (sí se pueden comprar, pero
-> avisando ~7 días de demora — badge `.prod-soldout`/`.kit-soldout` + nota
-> `.prod-waitlist`/`.kit-waitlist`, nombre del pedido con sufijo "(lista de espera)").
-> Revisar si ese estado sigue vigente al leer esto.
+> $269.000→$279.000).
+>
+> ⚠️ **14 dic 2026:** se quitó la "lista de espera" de Biblia y Kit (ya volvió el
+> inventario) — ambos se compran normal, con el aviso estándar de envío de 3 a 5 días
+> hábiles del checkout. También se quitó la promoción de **Índices Bíblicos de regalo
+> por la compra del Kit** (banner "Por la compra de tu Kit..." + badge "🎁 Índices de
+> regalo" + upsell gratis en el checkout) — ya no se regalan, el Kit ahora ofrece los
+> Índices como upsell pagado ($29.000), igual que la Biblia. El mecanismo
+> `.prod-soldout`/`.kit-soldout` + `.prod-waitlist`/`.kit-waitlist` sigue en `styles.css`
+> por si algún producto vuelve a quedar en lista de espera más adelante.
 
 ### Envío (se cobra en línea, sumado al pago — según ciudad × contenido del carrito)
 La clienta elige su ciudad; el envío se calcula según **categoría del destino × tamaño

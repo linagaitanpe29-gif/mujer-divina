@@ -810,27 +810,6 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 
 /* ═══════════════════════════════════════════════════
-   TIENDA — BANNER REGALO (Índices gratis con el Kit)
-   ═══════════════════════════════════════════════════ */
-.kit-gift-banner {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  max-width: 720px; margin: 0 auto 28px; padding: 16px 26px;
-  background: linear-gradient(135deg, var(--gold-faint), var(--blush));
-  border: 1px solid var(--gold-pale); border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(205,163,73,.15);
-}
-.kit-gift-banner-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
-.kit-gift-banner-text {
-  font-family: var(--f-sans); font-size: .92rem; color: var(--dark);
-  line-height: 1.5; margin: 0; text-align: center;
-}
-.kit-gift-banner-text strong { color: var(--text); }
-@media (max-width: 600px) {
-  .kit-gift-banner { padding: 14px 18px; gap: 8px; margin: 0 auto 22px; }
-  .kit-gift-banner-text { font-size: .82rem; }
-}
-
-/* ═══════════════════════════════════════════════════
    TIENDA — BANNER CAROUSEL
    ═══════════════════════════════════════════════════ */
 .tienda-banner {
@@ -922,7 +901,7 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 .prod-name {
   font-family: var(--f-title); font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-  color: var(--dark); font-weight: 400; line-height: 1.15; margin-bottom: 12px;
+  color: var(--xmas-burgundy); font-weight: 400; line-height: 1.15; margin-bottom: 12px;
 }
 .prod-orn { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
 .prod-orn .orn-dia { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); opacity: .8; }
@@ -1116,23 +1095,15 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 .kit-dark-badge {
   position: absolute; top: 20px; left: 20px;
-  background: linear-gradient(120deg, #B8892A 0%, #E8C96A 35%, #CDA349 55%, #F0D97A 72%, #B8892A 100%);
+  /* Edición de Navidad: rosado + vinotinto en vez de dorado */
+  background: linear-gradient(120deg, var(--rose-intense) 0%, var(--xmas-burgundy-lt) 50%, var(--xmas-burgundy) 100%);
   background-size: 200% auto; animation: shimmer 2.8s linear infinite;
-  color: #1E0D14; font-size: .58rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--ivory); font-size: .58rem; letter-spacing: 2.5px; text-transform: uppercase;
   font-weight: 700; padding: 6px 14px; border-radius: 20px;
-  box-shadow: 0 4px 14px rgba(205,163,73,.4);
-}
-.kit-dark-gift-badge {
-  position: absolute; top: 20px; right: 20px;
-  background: var(--rose); color: var(--dark);
-  font-family: var(--f-sans); font-size: .62rem; letter-spacing: .8px; text-transform: uppercase;
-  font-weight: 700; padding: 7px 14px; border-radius: 20px;
-  box-shadow: 0 4px 14px rgba(58,28,37,.25);
+  box-shadow: 0 4px 14px rgba(107,18,38,.4);
 }
 @media (max-width: 600px) {
-  .kit-dark-badge, .kit-dark-gift-badge { font-size: .54rem; padding: 6px 11px; top: 14px; }
-  .kit-dark-badge { left: 14px; }
-  .kit-dark-gift-badge { right: 14px; }
+  .kit-dark-badge { font-size: .54rem; padding: 6px 11px; top: 14px; left: 14px; }
 }
 .kit-dark-info {
   padding: 52px 48px; display: flex; flex-direction: column; justify-content: center;
@@ -2280,7 +2251,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .s-kit-dark { background: var(--blush); }
 .s-kit-dark::before { opacity: .06; }
 .kit-dark-img img { filter: none; }
-.kit-dark-title { color: var(--dark); text-shadow: none; }
+.kit-dark-title { color: var(--xmas-burgundy); text-shadow: none; }
 .kit-dark-desc { color: var(--text-mid); }
 .kit-dark-list li { color: var(--text); border-bottom-color: var(--gold-pale); }
 .kit-dark-before { color: var(--text-mid); font-size: .95rem; }
@@ -2517,8 +2488,8 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .tienda-sep-cta {
   display: inline-block; margin-top: 12px; cursor: pointer;
   font-family: var(--f-sans); font-size: .82rem; font-weight: 600; letter-spacing: 1px;
-  text-transform: uppercase; color: var(--gold);
-  border-bottom: 1.5px solid var(--gold); padding-bottom: 2px; transition: opacity .2s;
+  text-transform: uppercase; color: var(--xmas-burgundy);
+  border-bottom: 1.5px solid var(--xmas-burgundy); padding-bottom: 2px; transition: opacity .2s;
 }
 
 /* ── Franja de serie devocional (lista de días de la semana) ───── */

@@ -935,13 +935,6 @@ App.UPSELLS = {
     tit: '¿Quieres agregar tus Índices Bíblicos? 📑',
     desc: 'Los stickers con el nombre de cada libro para encontrar tus pasajes al instante en tu Biblia.'
   },
-  // Regalo por comprar el Kit: mismo producto, precio 0 y textos de regalo.
-  indicesGratis: {
-    slug: 'indices-biblicos', nombre: 'Índices Bíblicos', precio: 0, gratis: true,
-    img: 'fotos/productos/stickers-1.jpeg',
-    tit: '🎁 ¡Por tu compra te regalamos unos Índices!',
-    desc: 'Los stickers con el nombre de cada libro para encontrar tus pasajes al instante en tu Biblia, de regalo por tu Kit Mujer Divina.'
-  },
   cuaderno: {
     slug: 'cuaderno-devocional', nombre: 'Cuaderno Devocional', precio: 59000,
     img: 'fotos/productos/cuaderno-portada.jpg',
@@ -968,7 +961,7 @@ App.upsellFor = function(name) {
   if (/[íi]ndices/.test(n)) return null;          // no se ofrece a sí mismo
   if (/promesas/.test(n))   return App.UPSELLS.cuaderno;
   if (/cuaderno/.test(n))   return App.UPSELLS.promesas;
-  if (/kit/.test(n))        return App.UPSELLS.indicesGratis; // regalo por el Kit
+  if (/kit/.test(n))        return App.UPSELLS.indices;
   if (/biblia/.test(n))     return App.UPSELLS.indices;
   return null;
 };
@@ -985,7 +978,7 @@ App.upsellForCart = function(items) {
   const has = s => items.some(i => new RegExp(s, 'i').test(i.slug));
   if (has('promesas') && !has('cuaderno')) return App.UPSELLS.cuaderno;
   if (has('cuaderno') && !has('promesas')) return App.UPSELLS.promesas;
-  if (has('kit') && !has('indices'))    return App.UPSELLS.indicesGratis; // regalo por el Kit
+  if (has('kit') && !has('indices'))    return App.UPSELLS.indices;
   if (has('biblia') && !has('indices')) return App.UPSELLS.indices;
   return null;
 };
