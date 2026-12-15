@@ -1,7 +1,7 @@
 /* Función serverless (Vercel) — envía UN correo suelto con Resend (usa lib/correos.js).
-   Recibe POST { tipo: 'camila' | 'clienta', pedido: {...}, estado?: '...' } */
+   Recibe POST { tipo: 'camila' | 'clienta' | 'regalo', pedido: {...}, estado?: '...' } */
 
-const { plantillaCamila, plantillaClienta, enviarResend, AVISO_EMAILS } = require('../lib/correos');
+const { plantillaCamila, plantillaClienta, plantillaRegalo, enviarResend, AVISO_EMAILS } = require('../lib/correos');
 
 function leerBody(req) {
   return new Promise((resolve) => {
@@ -29,7 +29,7 @@ module.exports = async (req, res) => {
   try {
     const raw = await leerBody(req);
     const body = raw ? JSON.parse(raw) : {};
-    const tipo = body.tipo === 'clienta' ? 'clienta' : 'camila';
+    const tipo = ['clienta', 'regalo'].includes(body.tipo) ? body.tipo : 'camila';
     const pedido = body.pedido || {};
     const estado = body.estado || '';
 
@@ -38,6 +38,10 @@ module.exports = async (req, res) => {
       to = pedido.email_cliente ? [pedido.email_cliente] : [];
       subject = '🌷 ¡Gracias por tu compra en Mujer Divina!';
       html = plantillaClienta(pedido);
+    } else if (tipo === 'regalo') {
+      to = pedido.email_cliente ? [pedido.email_cliente] : [];
+      subject = '🎀 ¡Tu Prayer Board 2027 está aquí!';
+      html = plantillaRegalo();
     } else {
       to = AVISO_EMAILS;
       subject = estado || 'Nuevo pedido — Mujer Divina';
