@@ -297,8 +297,19 @@ correos/mes se agotaba). Los correos salen desde el dominio propio → menos spa
   PAGADA", "🎓 INSCRIPCIÓN CURSO"). El `estado` es también el asunto del correo.
 - `tipo: 'clienta'` → confirmación de compra al correo de la clienta (`pedido.email_cliente`).
 
-Las plantillas HTML (marca rosa/dorado) están dentro de `api/enviar-correo.js`
-(`plantillaCamila` y `plantillaClienta`). Para cambiar textos/diseño, se editan ahí.
+Las plantillas HTML (marca rosa/dorado) viven en `lib/correos.js` (`plantillaCamila` y
+`plantillaClienta`), compartidas por `api/enviar-correo.js`, `api/confirmar-venta.js` y
+`api/wompi-webhook.js`. Para cambiar textos/diseño, se editan ahí.
+
+### 🎁 Regalo de Masterclass + Workbook (14 dic 2026)
+Por **cualquier compra pagada**, `enviarVenta` (en `lib/correos.js`) manda un **tercer
+correo** a la clienta además del aviso a Camila y la confirmación de compra: el regalo de
+la **Masterclass para crear su Prayer Board + su workbook descargable** (asunto "🎀 ¡Tu
+Prayer Board 2027 está aquí!", plantilla `plantillaRegalo`). Los links (Google Drive,
+compartidos por Lina) están en las constantes `MASTERCLASS_LINK` y `WORKBOOK_LINK` al
+inicio de `lib/correos.js` — para cambiarlos (ej. el próximo año, con otro regalo), se
+edita ahí. Se envía automáticamente por las mismas dos vías que los otros dos correos de
+venta (webhook + retorno del navegador), con la misma protección de idempotencia.
 
 ### Plan Resend
 Gratis: **3.000 correos/mes** (100/día). Suficiente para el volumen actual. Si algún mes se
