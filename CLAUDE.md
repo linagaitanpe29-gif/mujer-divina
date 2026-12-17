@@ -121,16 +121,31 @@ create policy "insert publico" on pedidos
 > Los "Link de pago Wompi" de la tabla son solo de referencia — el cobro real **nunca**
 > pasa por esos links fijos, siempre por Wompi Web Checkout dinámico (ver más abajo).
 
-| Producto | Precio | Link de pago Wompi (referencia) |
-|----------|--------|--------------------|
-| Caja de Promesas | $85.000 | `checkout.wompi.co/l/Ner44D` |
-| La Santa Biblia | $139.000 | `checkout.wompi.co/l/dCxbkY` |
-| Cuaderno Devocional | $59.000 | `checkout.wompi.co/l/sdzyIS` |
-| Índices Bíblicos | $29.000 | `checkout.wompi.co/l/OQFMxx` |
-| Kit Mujer Divina | $279.000 | `checkout.wompi.co/l/dRw8pT` |
+| Producto | Precio de lista | Precio con 10% dcto (vigente) | Link de pago Wompi (referencia) |
+|----------|--------|--------|--------------------|
+| Caja de Promesas | $85.000 | $76.000 | `checkout.wompi.co/l/Ner44D` |
+| La Santa Biblia | $139.000 | $125.000 | `checkout.wompi.co/l/dCxbkY` |
+| Cuaderno Devocional | $59.000 | $53.000 | `checkout.wompi.co/l/sdzyIS` |
+| Índices Bíblicos | $29.000 | $26.000 | `checkout.wompi.co/l/OQFMxx` |
+| Lapicero Dorado | $12.000 | $10.000 | — (solo upsell en checkout) |
+| Kit Mujer Divina | $279.000 | $251.000 | `checkout.wompi.co/l/dRw8pT` |
 
 > ⚠️ **8 dic 2026:** Biblia y Kit subieron +$10.000 (Biblia $129.000→$139.000, Kit
 > $269.000→$279.000).
+>
+> ⚠️ **17 dic 2026:** 10% de descuento en **todos** los productos (no es una promoción
+> con fecha de cierre, es el precio vigente de ahora en adelante) — el 10% se resta y
+> el resultado se redondea **hacia abajo al millar** (ej. Biblia $139.000 → $125.100 →
+> $125.000). Se muestra precio tachado + precio nuevo + badge "-10%" en cada tarjeta de
+> producto y en el Kit (clases `.prod-price-before`/`.prod-price-tag-xmas` y
+> `.kit-dark-before`/`.kit-dark-saving`). El precio de lista (sin descuento) de la tabla
+> de arriba ya NO se cobra en ningún lado — el string de precio que recibe
+> `App.openCheckout(...)` en cada botón "Comprar ahora" es el que se cobra de verdad
+> (`App._coBaseCents = parsePrecio(price) * 100` en `app.js`), así que cualquier cambio
+> de precio futuro se hace ahí, en el `.prod-price`/`.kit-dark-price` de `index.html`, Y
+> en `App.UPSELLS` (`app.js`) — ese mismo precio se usa también como upsell/complemento
+> en el checkout de otro producto (ej. Índices Bíblicos a $26.000 al ofrecerlo con la
+> Biblia o el Kit).
 >
 > ⚠️ **14 dic 2026:** se quitó la "lista de espera" de Biblia y Kit (ya volvió el
 > inventario) — ambos se compran normal, con el aviso estándar de envío de 3 a 5 días

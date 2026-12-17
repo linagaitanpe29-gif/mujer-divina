@@ -953,6 +953,8 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
   padding: 3px 9px; border-radius: 20px;
 }
+/* Edición de Navidad: badge de descuento en vinotinto en vez de dorado */
+.prod-price-tag-xmas { background: var(--xmas-burgundy-faint); color: var(--xmas-burgundy); font-weight: 700; }
 .prod-cta { width: 100%; text-align: center; }
 .prod-cta-disabled {
   background: #E8DCDF; color: var(--text-mid); cursor: not-allowed;
@@ -2281,7 +2283,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .kit-dark-list li { color: var(--text); border-bottom-color: var(--xmas-burgundy-pale); }
 .kit-dark-before { color: var(--text-mid); font-size: .95rem; }
 .kit-dark-price { color: var(--dark); text-shadow: none; }
-.kit-dark-saving { background: var(--gold-faint); border-color: var(--gold-pale); color: var(--gold); }
+.kit-dark-saving { background: var(--xmas-burgundy-faint); border-color: var(--xmas-burgundy-pale); color: var(--xmas-burgundy); }
 .kit-dark-note { color: var(--text-mid); }
 .s-kit-dark .prod-addcart { color: var(--text); border-color: var(--gold); }
 .s-kit-dark .prod-addcart:hover { background: var(--xmas-burgundy-faint); }
