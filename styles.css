@@ -814,27 +814,6 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
 }
 
 /* ═══════════════════════════════════════════════════
-   TIENDA — BANNER BONO (Masterclass + Prayer Board, edición de Navidad)
-   ═══════════════════════════════════════════════════ */
-.xmas-bonus-banner {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  max-width: 720px; margin: 0 auto 28px; padding: 16px 26px;
-  background: linear-gradient(135deg, var(--xmas-burgundy-faint), var(--blush));
-  border: 1px solid var(--xmas-burgundy-pale); border-radius: 16px;
-  box-shadow: 0 4px 18px rgba(155,27,69,.15);
-}
-.xmas-bonus-banner-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
-.xmas-bonus-banner-text {
-  font-family: var(--f-sans); font-size: .92rem; color: var(--dark);
-  line-height: 1.5; margin: 0; text-align: center;
-}
-.xmas-bonus-banner-text strong { color: var(--xmas-burgundy); }
-@media (max-width: 600px) {
-  .xmas-bonus-banner { padding: 14px 18px; gap: 8px; margin: 0 auto 22px; }
-  .xmas-bonus-banner-text { font-size: .82rem; }
-}
-
-/* ═══════════════════════════════════════════════════
    TIENDA — BANNER CAROUSEL
    ═══════════════════════════════════════════════════ */
 .tienda-banner {
@@ -953,8 +932,6 @@ h1,h2,h3 { font-family: var(--f-title); font-weight: 400; line-height: 1.2; colo
   font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
   padding: 3px 9px; border-radius: 20px;
 }
-/* Edición de Navidad: badge de descuento en vinotinto en vez de dorado */
-.prod-price-tag-xmas { background: var(--xmas-burgundy-faint); color: var(--xmas-burgundy); font-weight: 700; }
 .prod-cta { width: 100%; text-align: center; }
 .prod-cta-disabled {
   background: #E8DCDF; color: var(--text-mid); cursor: not-allowed;
@@ -2283,7 +2260,7 @@ h3.prod-name.prod-clickable:hover, .kit-dark-title.prod-clickable:hover { color:
 .kit-dark-list li { color: var(--text); border-bottom-color: var(--xmas-burgundy-pale); }
 .kit-dark-before { color: var(--text-mid); font-size: .95rem; }
 .kit-dark-price { color: var(--dark); text-shadow: none; }
-.kit-dark-saving { background: var(--xmas-burgundy-faint); border-color: var(--xmas-burgundy-pale); color: var(--xmas-burgundy); }
+.kit-dark-saving { background: var(--gold-faint); border-color: var(--gold-pale); color: var(--gold); }
 .kit-dark-note { color: var(--text-mid); }
 .s-kit-dark .prod-addcart { color: var(--text); border-color: var(--gold); }
 .s-kit-dark .prod-addcart:hover { background: var(--xmas-burgundy-faint); }
