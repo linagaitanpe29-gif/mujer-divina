@@ -147,6 +147,15 @@ create policy "insert publico" on pedidos
 > Índices como upsell pagado ($29.000), igual que la Biblia. El mecanismo
 > `.prod-soldout`/`.kit-soldout` + `.prod-waitlist`/`.kit-waitlist` sigue en `styles.css`
 > por si algún producto vuelve a quedar en lista de espera más adelante.
+>
+> ⚠️ **30 dic 2026:** Caja de Promesas y Kit Mujer Divina entran en **lista de espera**
+> (sí se pueden comprar, pero avisando que vuelven a estar disponibles en
+> **aproximadamente 5 a 12 días hábiles** — más amplio que el "~7 días" que se usó antes
+> para Biblia/Kit) — badge `.prod-soldout`/`.kit-soldout`, nota
+> `.prod-waitlist`/`.kit-waitlist`, nombre del pedido con sufijo "(lista de espera)" y
+> botón "Reservar... (lista de espera) →". La Santa Biblia, Cuaderno Devocional, Índices
+> Bíblicos y Lapicero Dorado siguen disponibles normal. Revisar si este estado sigue
+> vigente al leer esto.
 
 ### Envío (se cobra en línea, sumado al pago — según ciudad × contenido del carrito)
 La clienta elige su ciudad; el envío se calcula según **categoría del destino × tamaño
